@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b20">
+<title>Christmas Name Picker | Holiday Draw</title>
+
+<style>
+:root {
+  --green: #123c2b;
+  --dark: #092319;
+  --red: #b92935;
+  --gold: #e8bd62;
+  --cream: #fff8e9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background:
+    radial-gradient(circle at top, #28543b, #102b20 65%, #071b13);
+  color: var(--cream);
+  padding: 20px;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+header .tree {
+  font-size: 42px;
+}
+
+h1 {
+  color: var(--gold);
+  font-size: clamp(30px, 6vw, 48px);
+  margin: 8px 0;
+}
+
+header p {
+  color: #e8dfc8;
+  letter-spacing: 1px;
+}
+
+.panel {
+  background: rgba(255,248,233,.97);
+  color: #193526;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 35px #0005;
+}
+
+h2 {
+  color: var(--green);
+  margin-top: 0;
+}
+
+textarea {
+  width: 100%;
+  min-height: 115px;
+  resize: vertical;
+  padding: 14px;
+  border: 2px solid #d9c9a5;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+}
+
+input, button {
+  font: inherit;
+}
+
+input {
+  padding: 13px;
+  border: 2px solid #d9c9a5;
+  border-radius: 9px;
+  min-width: 0;
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 13px 17px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.green-btn {
+  background: var(--green);
+  color: white;
+}
+
+.red-btn {
+  background: var(--red);
+  color: white;
+}
+
+.gold-btn {
+  background: var(--gold);
+  color: #322510;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.action-row button {
+  flex: 1;
+}
+
+.name-entry {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.name-entry input {
+  flex: 1;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.stat {
+  background: #e9e2cf;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 27px;
+  color: var(--red);
+}
+
+.mode-switch {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mode-switch button {
+  flex: 1;
+  background: #e7ddc7;
+  color: #234331;
+}
+
+.mode-switch button.active {
+  background: var(--red);
+  color: white;
+}
+
+.wheel-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.wheel-wrap {
+  position: relative;
+  width: min(330px, 82vw);
+  height: min(330px, 82vw);
+  margin: 15px auto;
+}
+
+.pointer {
+  position: absolute;
+  z-index: 3;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 17px solid transparent;
+  border-right: 17px solid transparent;
+  border-top: 34px solid var(--gold);
+  filter: drop-shadow(0 2px 3px #0008);
+}
+
+.wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 9px solid var(--gold);
+  background: conic-gradient(
+    #b92935 0deg 45deg,
+    #174c35 45deg 90deg,
+    #d8a847 90deg 135deg,
+    #24543a 135deg 180deg,
+    #b92935 180deg 225deg,
+    #174c35 225deg 270deg,
+    #d8a847 270deg 315deg,
+    #24543a 315deg 360deg
+  );
+  position: relative;
+  overflow: hidden;
+  transition: transform 5s cubic-bezier(.12,.75,.12,1);
+  box-shadow: 0 0 0 5px #ffffff30, 0 10px 25px #0008;
+}
+
+.wheel-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44%;
+  transform-origin: 0 0;
+  text-align: center;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: clamp(9px, 2.5vw, 12px);
+  text-shadow: 1px 1px 3px black;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 12px;
+}
+
+.wheel-center {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 5px solid white;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.result {
+  text-align: center;
+  background: #e9e1cd;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 18px;
+  display: none;
+}
+
+.result small {
+  display: block;
+  color: #68705f;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.result strong {
+  display: block;
+  color: var(--red);
+  font-size: clamp(25px, 6vw, 38px);
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.name-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 0;
+  list-style: none;
+}
+
+.name-list li {
+  background: #e9e2cf;
+  border-radius: 8px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.remove {
+  color: #b92935;
+  cursor: pointer;
+  font-weight: bold;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.picked li {
+  background: #dce9d8;
+  border-left: 4px solid #267347;
+}
+
+.empty {
+  color: #817e70;
+  font-style: italic;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #d7c9a7;
+  font-size: 13px;
+}
+
+@media(max-width: 520px) {
+  body { padding: 12px; }
+  .panel { padding: 17px; }
+  .action-row { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="tree">🎄</div>
+  <h1>Christmas Name Draw</h1>
+  <p>THE HOLIDAY NAME PICKER</p>
+  <div>🎁 &nbsp; Spread the Christmas Cheer &nbsp; 🎁</div>
+</header>
+
+<section class="panel">
+  <h2>1. Add Your Christmas Names</h2>
+
+  <textarea id="bulkNames"
+    placeholder="Paste names here, one per line, or separate them with commas..."></textarea>
+
+  <div class="action-row">
+    <button class="green-btn" onclick="addBulkNames()">+ Add Names</button>
+    <button class="gold-btn" onclick="clearInput()">Clear Input</button>
+  </div>
+
+  <div class="name-entry">
+    <input id="singleName" placeholder="Enter one name...">
+    <button class="red-btn" onclick="addSingleName()">Add</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="remainingCount">0</strong>
+      Remaining
+    </div>
+    <div class="stat">
+      <strong id="pickedCount">0</strong>
+      Picked
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>2. Choose Your Drawing Style</h2>
+
+  <div class="mode-switch">
+    <button id="pullMode" class="active" onclick="setMode('pull')">
+      🎁 Name Pull
+    </button>
+    <button id="wheelMode" onclick="setMode('wheel')">
+      🎡 Spin Wheel
+    </button>
+  </div>
+
+  <div id="pullArea">
+    <div style="text-align:center;padding:20px">
+      <div style="font-size:55px">🎅</div>
+      <p>Let Christmas decide who's next!</p>
+      <button class="red-btn" onclick="pickRandom()" style="font-size:19px">
+        PULL A NAME
+      </button>
+    </div>
+  </div>
+
+  <div id="wheelArea" style="display:none">
+    <div class="wheel-area">
+      <div class="wheel-wrap">
+        <div class="pointer"></div>
+        <div class="wheel" id="wheel"></div>
+        <div class="wheel-center">🎄</div>
+      </div>
+      <button class="red-btn" id="spinButton"
+        onclick="spinWheel()" style="font-size:19px">
+        SPIN THE WHEEL
+      </button>
+    </div>
+  </div>
+
+  <div class="result" id="result">
+    <small>Christmas has selected...</small>
+    <strong id="winnerName"></strong>
+    <p>🎉 Congratulations! 🎉</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>3. Names Still In The Drawing</h2>
+  <ul class="name-list" id="remainingList">
+    <li class="empty">Add names to get started.</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <h2>🎄 Christmas Picked List</h2>
+  <p>Every name selected will automatically appear here.</p>
+
+  <ul class="name-list picked" id="pickedList">
+    <li class="empty">Nobody has been picked yet.</li>
+  </ul>
+
+  <div class="action-row">
+    <button class="green-btn" onclick="downloadList()">
+      ↓ Download Picked List
+    </button>
+    <button class="gold-btn" onclick="downloadRemaining()">
+      ↓ Download Remaining
+    </button>
+  </div>
+
+  <div class="action-row">
+    <button class="red-btn" onclick="resetDrawing()">
+      Reset Drawing
+    </button>
+  </div>
+</section>
+
+<footer>
+  MADE FOR CHRISTMAS • HAPPY HOLIDAYS
+</footer>
+
+</div>
+
+<script>
+let remaining = [];
+let picked = [];
+let mode = "pull";
+let spinning = false;
+let rotation = 0;
+let selectedIndex = null;
+
+const colors = [
+  "#b92935", "#174c35", "#d8a847",
+  "#24543a", "#9e2633", "#286b49",
+  "#c28c31", "#174c35"
+];
+
+function update() {
+  document.getElementById("remainingCount").textContent =
+    remaining.length;
+
+  document.getElementById("pickedCount").textContent =
+    picked.length;
+
+  const remainingList = document.getElementById("remainingList");
+  const pickedList = document.getElementById("pickedList");
+
+  remainingList.innerHTML = "";
+  pickedList.innerHTML = "";
+
+  if (!remaining.length) {
+    remainingList.innerHTML =
+      '<li class="empty">Everyone has been picked!</li>';
+  }
+
+  remaining.forEach((name, index) => {
+    const li = document.createElement("li");
+    const label = document.createElement("span");
+    label.textContent = name;
+
+    const remove = document.createElement("button");
+    remove.className = "remove";
+    remove.textContent = "×";
+    remove.title = "Remove name";
+    remove.onclick = () => {
+      remaining.splice(index, 1);
+      update();
+    };
+
+    li.append(label, remove);
+    remainingList.appendChild(li);
+  });
+
+  if (!picked.length) {
+    pickedList.innerHTML =
+      '<li class="empty">Nobody has been picked yet.</li>';
+  }
+
+  picked.forEach((name, index) => {
+    const li = document.createElement("li");
+    li.textContent = "🎁 " + (index + 1) + ". " + name;
+    pickedList.appendChild(li);
+  });
+
+  renderWheel();
+
+  document.getElementById("spinButton").disabled =
+    !remaining.length || spinning;
+}
+
+function addNames(names) {
+  let added = 0;
+
+  names.forEach(name => {
+    name = name.trim();
+
+    if (name && !remaining.includes(name) &&
+        !picked.includes(name)) {
+      remaining.push(name);
+      added++;
+    }
+  });
+
+  update();
+  return added;
+}
+
+function addBulkNames() {
+  const input = document.getElementById("bulkNames");
+
+  const names = input.value
+    .split(/[\n,;]+/)
+    .map(name => name.trim())
+    .filter(Boolean);
+
+  const added = addNames(names);
+
+  input.value = "";
+
+  alert(added + " name(s) added!");
+}
+
+function addSingleName() {
+  const input = document.getElementById("singleName");
+  const name = input.value.trim();
+
+  if (!name) return;
+
+  if (!addNames([name])) {
+    alert("That name is already in the drawing or picked list.");
+    return;
+  }
+
+  input.value = "";
+}
+
+document.getElementById("singleName")
+  .addEventListener("keydown", e => {
+    if (e.key === "Enter") addSingleName();
+  });
+
+function clearInput() {
+  document.getElementById("bulkNames").value = "";
+}
+
+function setMode(value) {
+  mode = value;
+
+  document.getElementById("pullArea").style.display =
+    value === "pull" ? "block" : "none";
+
+  document.getElementById("wheelArea").style.display =
+    value === "wheel" ? "block" : "none";
+
+  document.getElementById("pullMode")
+    .classList.toggle("active", value === "pull");
+
+  document.getElementById("wheelMode")
+    .classList.toggle("active", value === "wheel");
+}
+
+function showWinner(name) {
+  picked.push(name);
+
+  document.getElementById("winnerName").textContent = name;
+  document.getElementById("result").style.display = "block";
+
+  update();
+}
+
+function pickRandom() {
+  if (!remaining.length) {
+    alert("Everyone has already been picked!");
+    return;
+  }
+
+  const index = Math.floor(Math.random() * remaining.length);
+  const winner = remaining.splice(index, 1)[0];
+
+  showWinner(winner);
+}
+
+function renderWheel() {
+  const wheel = document.getElementById("wheel");
+
+  wheel.innerHTML = "";
+
+  if (!remaining.length) {
+    wheel.style.background = "#174c35";
+    return;
+  }
+
+  const size = 360 / remaining.length;
+
+  wheel.style.background = `conic-gradient(${
+    remaining.map((name, i) =>
+      `${colors[i % colors.length]} ${i * size}deg ${(i + 1) * size}deg`
+    ).join(",")
+  })`;
+
+  remaining.forEach((name, i) => {
+    const label = document.createElement("div");
+    label.className = "wheel-label";
+
+    label.textContent = name;
+    label.title = name;
+
+    label.style.transform =
+      `rotate(${i * size + size / 2}deg) translateY(-50%)`;
+
+    wheel.appendChild(label);
+  });
+}
+
+function spinWheel() {
+  if (spinning || !remaining.length) return;
+
+  spinning = true;
+  document.getElementById("spinButton").disabled = true;
+
+  selectedIndex = Math.floor(Math.random() * remaining.length);
+
+  const slice = 360 / remaining.length;
+
+  // The pointer sits at the top of the wheel.
+  const targetAngle = 360 -
+    (selectedIndex * slice + slice / 2);
+
+  const current = rotation % 360;
+  const adjustment = (targetAngle - current + 360) % 360;
+
+  rotation += 360 * 6 + adjustment;
+
+  const wheel = document.getElementById("wheel");
+  wheel.style.transform = `rotate(${rotation}deg)`;
+
+  setTimeout(() => {
+    const winner = remaining.splice(selectedIndex, 1)[0];
+
+    spinning = false;
+    showWinner(winner);
+
+    document.getElementById("spinButton").disabled =
+      !remaining.length;
+
+    // Rebuild wheel for the next spin.
+    wheel.style.transition = "none";
+    wheel.style.transform = `rotate(${rotation % 360}deg)`;
+    rotation = rotation % 360;
+
+    requestAnimationFrame(() => {
+      wheel.style.transition =
+        "transform 5s cubic-bezier(.12,.75,.12,1)";
+    });
+
+  }, 5100);
+}
+
+function downloadCSV(filename, names, heading) {
+  if (!names.length) {
+    alert("There are no names to download.");
+    return;
+  }
+
+  const rows = [
+    [heading],
+    ...names.map((name, i) => [i + 1, name])
+  ];
+
+  const csv = rows.map(row =>
+    row.map(cell =>
+      '"' + String(cell).replace(/"/g, '""') + '"'
+    ).join(",")
+  ).join("\r\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = filename;
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function downloadList() {
+  downloadCSV(
+    "Christmas-Picked-Names.csv",
+    picked,
+    "Christmas Picked Names"
+  );
+}
+
+function downloadRemaining() {
+  downloadCSV(
+    "Christmas-Remaining-Names.csv",
+    remaining,
+    "Remaining Names"
+  );
+}
+
+function resetDrawing() {
+  if (!confirm(
+    "Reset the drawing? Picked names will return to the available list."
+  )) return;
+
+  remaining = [...remaining, ...picked];
+  picked = [];
+
+  document.getElementById("result").style.display = "none";
+
+  rotation = 0;
+
+  const wheel = document.getElementById("wheel");
+  wheel.style.transition = "none";
+  wheel.style.transform = "rotate(0deg)";
+
+  requestAnimationFrame(() => {
+    wheel.style.transition =
+      "transform 5s cubic-bezier(.12,.75,.12,1)";
+  });
+
+  update();
+}
+
+update();
+</script>
+
+</body>
+</html>
