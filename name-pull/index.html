@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b20">
+
+<title>Christmas Name Pull | Free Holiday Name Picker</title>
+<meta name="description" content="A free Christmas name picker. Add names, randomly pull participants, cross off selected names and download your completed Christmas drawing list.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="SENSTACK">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Christmas Name Pull">
+<meta property="og:description" content="Pull a Christmas name, cross it off, and keep track of your holiday drawing.">
+<meta property="og:image" content="Img30.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Christmas Name Pull">
+<meta name="twitter:image" content="Img30.jpg">
+
+<link rel="icon" href="Img30.jpg">
+
+<style>
+:root {
+  --green:#123c2b;
+  --dark:#092319;
+  --red:#b92935;
+  --gold:#e8bd62;
+  --cream:#fff8e9;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  padding:18px;
+  min-height:100vh;
+  font-family:Georgia,serif;
+  color:var(--cream);
+  background:
+    radial-gradient(circle at top,#28543b,#102b20 65%,#071b13);
+}
+
+.container {
+  max-width:850px;
+  margin:auto;
+}
+
+header {
+  text-align:center;
+  padding:28px 10px;
+}
+
+.tree {font-size:48px}
+
+h1 {
+  color:var(--gold);
+  font-size:clamp(32px,7vw,50px);
+  margin:8px 0;
+}
+
+header p {
+  letter-spacing:2px;
+  font-size:13px;
+}
+
+.panel {
+  background:var(--cream);
+  color:#193526;
+  border-radius:17px;
+  padding:22px;
+  margin-bottom:19px;
+  box-shadow:0 10px 30px #0004;
+}
+
+h2 {
+  margin-top:0;
+  color:var(--green);
+}
+
+textarea,input {
+  width:100%;
+  padding:14px;
+  border:2px solid #d9c9a5;
+  border-radius:9px;
+  font-size:16px;
+  font-family:Arial,sans-serif;
+  margin-bottom:10px;
+}
+
+textarea {min-height:115px;resize:vertical}
+
+button {
+  padding:13px 17px;
+  border:0;
+  border-radius:9px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:bold;
+  transition:.2s;
+}
+
+button:hover {filter:brightness(1.1)}
+button:disabled {opacity:.45;cursor:not-allowed}
+
+.green {
+  background:var(--green);
+  color:white;
+}
+
+.red {
+  background:var(--red);
+  color:white;
+}
+
+.gold {
+  background:var(--gold);
+  color:#302510;
+}
+
+.actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.actions button {flex:1}
+
+.name-entry {
+  display:flex;
+  gap:9px;
+  margin-top:12px;
+}
+
+.name-entry input {flex:1;min-width:0;margin:0}
+
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:20px;
+}
+
+.stat {
+  text-align:center;
+  padding:15px;
+  background:#e9e2cf;
+  border-radius:10px;
+}
+
+.stat strong {
+  display:block;
+  font-size:30px;
+  color:var(--red);
+}
+
+.pull-area {
+  text-align:center;
+  padding:25px 10px;
+}
+
+.gift {font-size:65px}
+
+.pull-button {
+  font-size:20px;
+  padding:17px 30px;
+  min-width:220px;
+}
+
+.result {
+  display:none;
+  background:#e9e2cf;
+  border-radius:12px;
+  text-align:center;
+  padding:22px;
+  margin-top:20px;
+}
+
+.result small {
+  letter-spacing:2px;
+  color:#65705f;
+}
+
+.result strong {
+  display:block;
+  font-size:clamp(30px,7vw,42px);
+  color:var(--red);
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+
+.name-list {
+  list-style:none;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.name-list li {
+  background:#e9e2cf;
+  padding:12px 14px;
+  border-radius:9px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  font-family:Arial,sans-serif;
+}
+
+.name-list li.drawn {
+  color:#777;
+  background:#e5e5dd;
+  text-decoration:line-through;
+  text-decoration-color:#b92935;
+  text-decoration-thickness:2px;
+}
+
+.remove {
+  background:transparent;
+  color:var(--red);
+  padding:5px;
+  font-size:19px;
+}
+
+.empty {
+  color:#858173;
+  font-style:italic;
+  justify-content:center!important;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  font-size:12px;
+  letter-spacing:1px;
+  color:#d7c9a7;
+}
+
+@media(max-width:500px) {
+  body {padding:12px}
+  .panel {padding:17px}
+  .actions {flex-direction:column}
+  .name-entry button {padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="tree">🎄</div>
+  <h1>Christmas Name Pull</h1>
+  <p>THE HOLIDAY NAME DRAW</p>
+  <div>Make a little Christmas magic.</div>
+</header>
+
+<section class="panel">
+
+<h2>1. Add Your Names</h2>
+
+<textarea id="bulkNames"
+placeholder="Enter names, one per line, or separate them with commas..."></textarea>
+
+<div class="actions">
+  <button class="green" onclick="addBulk()">+ Add Names</button>
+  <button class="gold" onclick="clearInput()">Clear Input</button>
+</div>
+
+<div class="name-entry">
+  <input id="singleName" placeholder="Enter one name...">
+  <button class="red" onclick="addSingle()">ADD</button>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <strong id="remainingCount">0</strong>
+    Remaining
+  </div>
+  <div class="stat">
+    <strong id="drawnCount">0</strong>
+    Drawn
+  </div>
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>2. Pull a Christmas Name</h2>
+
+<div class="pull-area">
+  <div class="gift">🎁</div>
+  <p>Who's getting picked next?</p>
+
+  <button class="red pull-button" id="pullButton" onclick="pullName()">
+    PULL A NAME
+  </button>
+
+  <div class="result" id="result">
+    <small>YOUR CHRISTMAS PICK IS...</small>
+    <strong id="winner"></strong>
+    <div>🎄 Congratulations! 🎄</div>
+  </div>
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>3. Name List</h2>
+<p>Selected names are automatically crossed off.</p>
+
+<ul class="name-list" id="nameList">
+  <li class="empty">Your names will appear here.</li>
+</ul>
+
+</section>
+
+<section class="panel">
+
+<h2>4. Completed Christmas Draw</h2>
+
+<ul class="name-list" id="drawnList">
+  <li class="empty">No names have been drawn yet.</li>
+</ul>
+
+<div class="actions">
+  <button class="green" onclick="downloadList()">
+    ↓ Download Drawn List
+  </button>
+  <button class="gold" onclick="downloadAll()">
+    ↓ Download All Names
+  </button>
+</div>
+
+<div class="actions" style="margin-top:12px">
+  <button class="red" onclick="resetDrawing()">
+    Reset Drawing
+  </button>
+</div>
+
+</section>
+
+<footer>
+  SENSTACK • CHRISTMAS NAME PULL
+</footer>
+
+</div>
+
+<script>
+let names = [];
+let drawn = [];
+
+function update() {
+  document.getElementById("remainingCount").textContent =
+    names.length;
+
+  document.getElementById("drawnCount").textContent =
+    drawn.length;
+
+  const list = document.getElementById("nameList");
+  const completed = document.getElementById("drawnList");
+
+  list.innerHTML = "";
+  completed.innerHTML = "";
+
+  if (!names.length) {
+    list.innerHTML =
+      '<li class="empty">Everyone has been drawn!</li>';
+  }
+
+  names.forEach((name,index) => {
+    const li = document.createElement("li");
+
+    const span = document.createElement("span");
+    span.textContent = name;
+
+    const remove = document.createElement("button");
+    remove.className = "remove";
+    remove.textContent = "×";
+    remove.title = "Remove name";
+
+    remove.onclick = () => {
+      names.splice(index,1);
+      update();
+    };
+
+    li.append(span,remove);
+    list.appendChild(li);
+  });
+
+  if (!drawn.length) {
+    completed.innerHTML =
+      '<li class="empty">No names drawn yet.</li>';
+  }
+
+  drawn.forEach((name,index) => {
+    const li = document.createElement("li");
+    li.className = "drawn";
+
+    const span = document.createElement("span");
+    span.textContent = (index+1) + ". " + name;
+
+    const status = document.createElement("span");
+    status.textContent = "✓ DRAWN";
+    status.style.color = "#267347";
+    status.style.fontWeight = "bold";
+
+    li.append(span,status);
+    completed.appendChild(li);
+  });
+
+  document.getElementById("pullButton").disabled =
+    names.length === 0;
+}
+
+function addNames(incoming) {
+  let added = 0;
+
+  incoming.forEach(value => {
+    const name = value.trim();
+
+    const exists = [...names,...drawn]
+      .some(n => n.toLowerCase() === name.toLowerCase());
+
+    if (name && !exists) {
+      names.push(name);
+      added++;
+    }
+  });
+
+  update();
+  return added;
+}
+
+function addBulk() {
+  const input = document.getElementById("bulkNames");
+
+  const incoming = input.value
+    .split(/[\n,;]+/)
+    .map(n => n.trim())
+    .filter(Boolean);
+
+  const added = addNames(incoming);
+
+  input.value = "";
+
+  alert(added + " name(s) added!");
+}
+
+function addSingle() {
+  const input = document.getElementById("singleName");
+  const name = input.value.trim();
+
+  if (!name) return;
+
+  if (addNames([name]) === 0) {
+    alert("This name is already on the list.");
+    return;
+  }
+
+  input.value = "";
+}
+
+document.getElementById("singleName")
+.addEventListener("keydown",event => {
+  if (event.key === "Enter") addSingle();
+});
+
+function clearInput() {
+  document.getElementById("bulkNames").value = "";
+}
+
+function pullName() {
+  if (!names.length) {
+    alert("Everyone has already been drawn!");
+    return;
+  }
+
+  const button = document.getElementById("pullButton");
+  button.disabled = true;
+
+  // Brief suspense before revealing the selected name.
+  const index = Math.floor(Math.random() * names.length);
+  const selected = names.splice(index,1)[0];
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("winner").textContent = "Drawing...";
+
+  let count = 0;
+
+  const animation = setInterval(() => {
+    const random = names.length
+      ? names[Math.floor(Math.random()*names.length)]
+      : selected;
+
+    document.getElementById("winner").textContent =
+      random || selected;
+
+    count++;
+
+    if (count >= 12) {
+      clearInterval(animation);
+
+      drawn.push(selected);
+
+      document.getElementById("winner").textContent =
+        selected;
+
+      update();
+    }
+  },100);
+}
+
+function csvDownload(filename, rows) {
+  if (!rows.length) {
+    alert("There are no names to download.");
+    return;
+  }
+
+  const csv = rows.map(row =>
+    row.map(value =>
+      '"' + String(value).replace(/"/g,'""') + '"'
+    ).join(",")
+  ).join("\r\n");
+
+  const blob = new Blob(["\uFEFF"+csv],{
+    type:"text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = filename;
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+function downloadList() {
+  csvDownload(
+    "Christmas-Drawn-Names.csv",
+    [["Draw Number","Name"],
+     ...drawn.map((name,i) => [i+1,name])]
+  );
+}
+
+function downloadAll() {
+  csvDownload(
+    "Christmas-All-Names.csv",
+    [["Name","Status"],
+     ...drawn.map(name => [name,"Drawn"]),
+     ...names.map(name => [name,"Remaining"])]
+  );
+}
+
+function resetDrawing() {
+  if (!drawn.length) return;
+
+  if (!confirm("Return all drawn names to the available list?")) {
+    return;
+  }
+
+  names = [...names,...drawn];
+  drawn = [];
+
+  document.getElementById("result").style.display = "none";
+
+  update();
+}
+
+update();
+</script>
+
+</body>
+</html>
