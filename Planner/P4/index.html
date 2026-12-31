@@ -3,154 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2027 Planner · Paper</title>
+<title>2027 Road Trip Planner</title>
 <style>
 :root{--paper:#f4efe6;--ink:#17171a;--cobalt:#2446e0;--tomato:#ff4f2e;--lime:#d7f35b;--mute:#6b6a66;--card:#fffdf8}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);background-image:linear-gradient(rgba(23,23,26,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(23,23,26,.05) 1px,transparent 1px);background-size:28px 28px}
 .wrap{max-width:1040px;margin:0 auto;padding:22px 16px 70px}
-
-/* ===== CINEMATIC HERO VIDEO ===== */
-.hero {
-  position: relative;
-  width: 100%;
-  min-height: 75vh;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #080713;
-  isolation: isolate;
-}
-
-.hero-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-}
-
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(8, 7, 19, 0.18),
-    rgba(8, 7, 19, 0.72)
-  );
-  z-index: -1;
-}
-
-.hero-text {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 40px 20px;
-}
-
-.hero-text .year {
-  margin: 0;
-  color: #fff0f7;
-  font-size: clamp(5rem, 18vw, 13rem);
-  font-weight: 900;
-  letter-spacing: -0.07em;
-  text-shadow:
-    0 0 12px #ff77c8,
-    0 0 30px #ff3ca6,
-    0 0 65px rgba(255, 60, 166, 0.75);
-}
-
-.hero-text .sub {
-  color: #ffd4ed;
-  font-size: clamp(1rem, 3vw, 1.5rem);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-shadow: 0 0 14px #ff3ca6;
-}
-
-.hero-fallback {
-  position: absolute;
-  inset: 0;
-  align-items: center;
-  justify-content: center;
-  color: #ffd4ed;
-  background: #080713;
-  z-index: 1;
-}
-
-/* ===== SEAMLESS VIDEO SCROLL ===== */
-.video-marquee {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  padding: 24px 0;
-  background: #090817;
-}
-
-.video-track {
-  display: flex;
-  width: max-content;
-  animation: videoScroll 35s linear infinite;
-  will-change: transform;
-}
-
-.video-set {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 18px;
-  padding-right: 18px;
-}
-
-.video-set video {
-  display: block;
-  width: clamp(220px, 32vw, 420px);
-  height: clamp(145px, 22vw, 260px);
-  object-fit: cover;
-  flex-shrink: 0;
-  border-radius: 14px;
-  border: 2px solid rgba(255, 119, 200, 0.65);
-  box-shadow:
-    0 0 12px rgba(255, 60, 166, 0.35),
-    0 0 28px rgba(255, 60, 166, 0.15);
-}
-
-.video-marquee:hover .video-track {
-  animation-play-state: paused;
-}
-
-@keyframes videoScroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .video-track {
-    animation: none;
-  }
-}
-
-@media (max-width: 600px) {
-  .hero {
-    min-height: 60vh;
-  }
-
-  .video-set {
-    gap: 12px;
-    padding-right: 12px;
-  }
-
-  .video-set video {
-    width: 75vw;
-    height: 190px;
-  }
-}
 
 nav{display:flex;flex-wrap:wrap;margin:0 0 24px;border:2px solid var(--ink);width:fit-content;max-width:100%;background:#fff}
 nav button{font:inherit;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--ink);background:transparent;border:0;border-right:2px solid var(--ink);padding:10px 14px;cursor:pointer}
@@ -217,49 +75,40 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--ink);color:var(-
 .reset-box{background:var(--lime);border:2px solid var(--ink);padding:12px;margin-top:12px;font-weight:700}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;font-size:13px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 .toast.show{opacity:1}
+
+/* ===== ROAD TRIP THEME ===== */
+:root{--paper:#fff5ec;--ink:#251b4d;--cobalt:#5b3fd1;--tomato:#e0246f;--lime:#ffd479;--mute:#6d6485;--card:#fffaf5}
+body{background:#251b4d;padding-bottom:110px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23251b4d'/%3E%3Cstop offset='.55' stop-color='%23a3427f'/%3E%3Cstop offset='.82' stop-color='%23ff9a6b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23s)'/%3E%3Ccircle cx='600' cy='610' r='120' fill='%23ffd479'/%3E%3Cpath d='M0 640Q220 540 430 640T850 630T1200 600V800H0Z' fill='%233b2059'/%3E%3Crect y='680' width='1200' height='120' fill='%231d1b2b'/%3E%3Cpath d='M0 740H1200' stroke='%23ffd479' stroke-width='6' stroke-dasharray='50 40'/%3E%3C/svg%3E") center bottom/cover no-repeat}
+h1.title{margin:8px 0 0;text-align:center;color:#fff5ec;font-size:clamp(2.6rem,9vw,5.5rem);line-height:1;font-weight:900}
+.lede{text-align:center;color:#ffd479;margin:8px 0 18px;font-weight:700}
+.show{max-width:380px;margin:0 auto 24px}
+.screen{aspect-ratio:9/14;background:#000;border:8px solid #251b4d;border-radius:28px 28px 10px 10px;overflow:hidden;position:relative}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s}
+.screen video.on{opacity:1}
+.controls{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.card,nav{border-radius:14px;box-shadow:0 8px 0 rgba(20,12,45,.45)}
+nav{overflow:hidden}
+.car{position:fixed;bottom:8px;left:0;width:170px;z-index:5;pointer-events:none;animation:drive 14s linear infinite}
+@keyframes drive{from{transform:translateX(-190px)}to{transform:translateX(100vw)}}
+.avatar span{display:inline-block;transform:scaleX(-1)}
+@media(max-width:600px){.car{width:120px}}
+@media(prefers-reduced-motion:reduce){.car{animation:none;left:12px}.screen video{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<section class="hero">
-  <video class="hero-video" src="video3_no_watermark.mp4"
-    autoplay muted loop playsinline preload="auto"
-    onerror="this.style.display='none';document.getElementById('heroFallback').style.display='flex'">
-  </video>
-
-  <div class="hero-fallback" id="heroFallback" style="display:none">
-    TODAY IS THE BEST DAY
+<header><h1 class="title">2027 Road Trip</h1><p class="lede">Plan it. Track it. Own it.</p></header>
+<section class="show" aria-label="Video slideshow">
+  <div class="screen">
+    <video class="on" src="../P3/video1_no_watermark.mp4" muted playsinline preload="auto"></video>
+    <video src="../P3/video2_no_watermark.mp4" muted playsinline preload="metadata"></video>
+    <video src="../P3/video3_no_watermark.mp4" muted playsinline preload="metadata"></video>
   </div>
-
-  <div class="hero-shade"></div>
-
-  <div class="hero-text">
-    <h1 class="year">2027</h1>
-    <div class="sub">Plan it. Track it. Own it.</div>
+  <div class="controls">
+    <button class="btn ghost" id="prev">Back</button><button class="btn" id="play">Pause</button><button class="btn ghost" id="next">Next</button><button class="btn ghost" id="sound">Sound on</button>
   </div>
 </section>
-
-  
-<section class="video-marquee">
-  <div class="video-track">
-
-    <!-- First video group -->
-    <div class="video-set">
-      <video src="video1_no_watermark.mp4" autoplay muted loop playsinline preload="auto"></video>
-      <video src="video2_no_watermark.mp4" autoplay muted loop playsinline preload="auto"></video>
-      <video src="video3_no_watermark.mp4" autoplay muted loop playsinline preload="auto"></video>
-    </div>
-
-    <!-- Exact duplicate for seamless looping -->
-    <div class="video-set" aria-hidden="true">
-      <video src="video1_no_watermark.mp4" autoplay muted loop playsinline preload="auto"></video>
-      <video src="video2_no_watermark.mp4" autoplay muted loop playsinline preload="auto"></video>
-      <video src="video3_no_watermark.mp4" autoplay muted loop playsinline preload="auto"></video>
-    </div>
-
-  </div>
-</section>
-
 
   <nav id="nav"></nav>
   <main id="app"></main>
@@ -292,7 +141,7 @@ const TABS = [
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const HABIT_DAYS = ['M','T','W','T','F','S','S'];
-const MILESTONES = [[10,'First steps'],[25,'Quarter wave'],[50,'Half tide'],[75,'Three-quarter sun'],[90,'Almost there'],[100,'2027 conquered']];
+const MILESTONES = [[10,'First steps'],[25,'Quarter tank'],[50,'Halfway there'],[75,'Home stretch'],[90,'Almost there'],[100,'2027 conquered']];
 const RESET_ITEMS = ['Clear the inbox to zero','Review last week\'s wins','Plan 3 focus items for the week','Check money and budget','Turn the brain dump into tasks'];
 
 function defaults(){
@@ -346,10 +195,10 @@ views.home = () => {
   return `
   <div class="card">
     <h2>Year progress</h2>
-    <div class="muted">Your avatar climbs as you complete goals and Zig Ziggler steps.</div>
+    <div class="muted">Your car drives forward as you complete goals and Zig Ziggler steps.</div>
     <div class="track">
       <div class="fill" style="width:${pct}%"></div>
-      <div class="avatar" style="left:${Math.max(3,Math.min(97,pct))}%">🦩</div>
+      <div class="avatar" style="left:${Math.max(3,Math.min(97,pct))}%"><span>🚗</span></div>
     </div>
     <div class="row" style="justify-content:space-between"><span class="big">${pct}%</span><span class="muted">${S.goals.filter(g=>g.done).length}/${S.goals.length} goals · ${S.zig.filter(z=>z.done).length}/${S.zig.length} Zig steps</span></div>
     <div class="tiles">${tiles}</div>
@@ -527,7 +376,7 @@ views.code = () => `
 views.zig = () => `
   <div class="card">
     <h2>Zig Ziggler initiative</h2>
-    <div class="muted">Small, repeatable steps that move your year. Each completed step lifts your avatar.</div>
+    <div class="muted">Small, repeatable steps that move your year. Each completed step moves your car forward.</div>
     <div class="row" style="margin-top:10px"><input type="text" id="in-zig" placeholder="New step"><button class="btn" data-act="add" data-arg="zig">Add</button></div>
     ${renderList('zig', S.zig, z=>esc(z.t), true)}
     <div class="muted" style="margin-top:10px">${S.zig.filter(z=>z.done).length}/${S.zig.length} complete</div>
@@ -683,5 +532,29 @@ S = load();
 render();
   </script>
   <script src="../radio-player.js"></script>
+<svg class="car" viewBox="0 0 200 90" aria-hidden="true"><circle cx="92" cy="22" r="11" fill="#7a4a35"/><path d="M82 40q0-14 10-14t12 14z" fill="#5b3fd1"/><path d="M112 22l20 20h-7l-18-18z" fill="#cfeaff"/><path d="M8 66V48q4-9 26-10h112q40 4 48 18v10z" fill="#ff4f9a"/><path d="M10 54h180" stroke="#fff5ec" stroke-width="3"/><g fill="#14101f" stroke="#fff5ec" stroke-width="6"><circle cx="48" cy="68" r="15"/><circle cx="156" cy="68" r="15"/></g></svg>
+<script>
+(()=>{
+  const v=[...document.querySelectorAll('.screen video')], $=id=>document.getElementById(id);
+  let i=0, muted=true, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sync(){
+    v[i].muted=muted;
+    if(playing) v[i].play().catch(()=>{playing=false;$('play').textContent='Play';});
+    else v[i].pause();
+    $('play').textContent=playing?'Pause':'Play';
+  }
+  function go(n){
+    v[i].pause(); v[i].classList.remove('on');
+    i=(n+v.length)%v.length;
+    v[i].currentTime=0; v[i].classList.add('on'); sync();
+  }
+  v.forEach(x=>x.addEventListener('ended',()=>go(i+1)));
+  $('prev').onclick=()=>go(i-1);
+  $('next').onclick=()=>go(i+1);
+  $('play').onclick=()=>{playing=!playing;sync();};
+  $('sound').onclick=()=>{muted=!muted;v[i].muted=muted;$('sound').textContent=muted?'Sound on':'Sound off';};
+  sync();
+})();
+</script>
 </body>
 </html>
