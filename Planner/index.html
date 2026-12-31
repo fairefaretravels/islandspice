@@ -34,6 +34,7 @@
 </head>
 
 
+
 <style>
 :root {
   --slate: #2F5061;
@@ -72,14 +73,18 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* CINEMATIC BACKGROUND */
+
 .cinema {
   position: fixed;
   inset: -10%;
   z-index: -2;
   pointer-events: none;
+
   background:
     radial-gradient(ellipse at 25% 30%, rgba(255,255,255,.8), transparent 35%),
     radial-gradient(ellipse at 75% 70%, rgba(229,127,132,.22), transparent 40%);
+
   animation: backgroundMove 25s ease-in-out infinite alternate;
 }
 
@@ -96,6 +101,8 @@ a {
   z-index: 10;
   pointer-events: none;
 }
+
+/* MAIN LAYOUT */
 
 .shell {
   width: min(1120px, calc(100% - 34px));
@@ -155,6 +162,8 @@ header {
   background: var(--cream);
 }
 
+/* RADIO BUTTON */
+
 .radio-btn {
   cursor: pointer;
   font-family: inherit;
@@ -190,8 +199,23 @@ header {
 
 .hero {
   position: relative;
+  min-height: 460px;
+  padding: 65px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 38px 10px 20px;
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(47,80,97,.35),
+      rgba(40,35,35,.65)
+    ),
+    url("./seohq.jpg") center 40% / cover no-repeat;
 }
 
 .hero-tag {
@@ -203,22 +227,25 @@ header {
   font-weight: 800;
   letter-spacing: .2em;
   transform: rotate(-2deg);
+  margin-bottom: 10px;
 }
 
 .hero h1 {
+  position: relative;
   margin: 23px 0 10px;
   font-family: Georgia, serif;
   font-size: clamp(3.3rem, 10vw, 7.4rem);
   font-weight: normal;
   letter-spacing: -.085em;
-  line-height: .85;
+  line-height: .95;
+  color: white;
 }
 
 .hero h1 span {
   display: block;
   color: var(--coral);
   font-style: italic;
-  text-shadow: 2px 3px 0 white;
+  text-shadow: 2px 3px 0 rgba(0,0,0,.45);
 }
 
 .hero-subtitle {
@@ -227,12 +254,13 @@ header {
   letter-spacing: .24em;
   text-transform: uppercase;
   margin: 23px 0 12px;
+  color: white;
 }
 
 .quote {
   font: italic 1.15rem Georgia, serif;
   margin: 15px 0 0;
-  color: var(--slate);
+  color: white;
 }
 
 /* VIDEO FEATURE */
@@ -364,8 +392,8 @@ header {
     0 0 5px #fff0ed,
     0 0 12px #ffb0a8,
     0 0 25px #ff8d91,
-    0 0 45px rgba(255, 145, 121, 0.9),
-    3px 5px 8px rgba(0, 0, 0, 0.5);
+    0 0 45px rgba(255,145,121,.9),
+    3px 5px 8px rgba(0,0,0,.5);
 }
 
 .collection-intro p {
@@ -508,22 +536,35 @@ header {
 }
 
 .open-cover {
-  display: grid;
-  place-items: center;
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 30px;
   color: white;
   background: var(--slate);
-  font-size: 1.3rem;
-  transition: transform .25s;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform .25s, filter .25s;
 }
+
+.card:nth-child(1) .open-cover { background: #2F5061; }
+.card:nth-child(2) .open-cover { background: #9d4c55; }
+.card:nth-child(3) .open-cover { background: #713c45; }
+.card:nth-child(4) .open-cover { background: #2F5061; }
+.card:nth-child(5) .open-cover { background: #853b35; }
+.card:nth-child(6) .open-cover { background: #9d4c55; }
 
 .card:hover .open-cover {
-  transform: rotate(45deg);
+  transform: translateY(-2px);
+  filter: brightness(1.15);
 }
 
-/* BOTTOM */
+/* CLOSING NOTE */
 
 .closing-note {
   margin: 45px auto 20px;
@@ -546,6 +587,8 @@ header {
   line-height: 1.6;
 }
 
+/* FOOTER */
+
 footer {
   text-align: center;
   padding: 30px 0 10px;
@@ -554,6 +597,8 @@ footer {
   letter-spacing: .2em;
   color: var(--slate);
 }
+
+/* TABLET */
 
 @media (max-width: 780px) {
   .grid {
@@ -564,7 +609,13 @@ footer {
   .card {
     min-height: 300px;
   }
+
+  .hero {
+    min-height: 420px;
+  }
 }
+
+/* MOBILE */
 
 @media (max-width: 480px) {
   .shell {
@@ -581,13 +632,45 @@ footer {
   }
 
   .hero {
-    padding-top: 28px;
+    min-height: 400px;
+    padding: 65px 18px;
+    background-position: center center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 11vw, 4rem);
+  }
+
+  .hero-tag {
+    font-size: .58rem;
+    letter-spacing: .14em;
+  }
+
+  .hero-subtitle {
+    font-size: .65rem;
+    letter-spacing: .15em;
+    line-height: 1.6;
+  }
+
+  .quote {
+    font-size: 1rem;
   }
 
   .video-wrap {
     margin-bottom: 45px;
     padding: 7px;
     box-shadow: 7px 9px 0 var(--coral);
+  }
+
+  .video-label {
+    font-size: .55rem;
+    left: 15px;
+  }
+
+  .nav {
+    width: 34px;
+    height: 34px;
+    font-size: 1.2rem;
   }
 
   .grid {
@@ -597,6 +680,10 @@ footer {
   .card {
     min-height: 255px;
     padding: 15px;
+  }
+
+  .cover-content {
+    margin: 18px 0;
   }
 
   .cover-content h3 {
@@ -611,19 +698,35 @@ footer {
     font-size: .55rem;
   }
 
+  .year {
+    font-size: .85rem;
+  }
+
   .cover-description {
     font-size: .68rem;
   }
 
+  .cover-bottom span:first-child {
+    font-size: .52rem;
+    letter-spacing: .07em;
+  }
+
   .open-cover {
-    width: 36px;
-    height: 36px;
+    min-height: 32px;
+    padding: 0 8px;
+    font-size: .52rem;
   }
 
   .collection-intro {
     margin-top: 48px;
   }
+
+  .closing-note {
+    padding: 20px;
+  }
 }
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -634,52 +737,8 @@ footer {
     scroll-behavior: auto !important;
   }
 }
-  .card:nth-child(1) button {
-  background: #2F5061;
-  color: #ffffff;
-}
-
-.card:nth-child(2) button {
-  background: #e57f84;
-  color: #ffffff;
-}
-
-.card:nth-child(3) button {
-  background: #713c45;
-  color: #ffffff;
-}
-
-.card:nth-child(4) button {
-  background: #2F5061;
-  color: #ffffff;
-}
-
-.card:nth-child(5) button {
-  background: #853b35;
-  color: #ffffff;
-}
-
-.card:nth-child(6) button {
-  background: #e57f84;
-  color: #ffffff;
-}
-.card button:hover {
-  filter: brightness(1.15);
-  transform: translateY(-2px);
-  transition: 0.2s ease;
-}
-  .hero {
-  background:
-    linear-gradient(
-      rgba(20, 25, 30, 0.35),
-      rgba(20, 25, 30, 0.50)
-    ),
-    url("./seohq.jpg") center center / cover no-repeat;
-
-  min-height: 420px;
-  position: relative;
-}
 </style>
+
 </head>
 
 <body>
