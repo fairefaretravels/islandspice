@@ -6,35 +6,44 @@
 <title>2027 Champion Planner</title>
 <style>
   :root {
-    --bg: #FDF0F5;
-    --side: #FFFFFF;
-    --card: #FFFFFF;
-    --ink: #3A1F2B;
-    --muted: #7A5A68;
-    --accent: #E0457B;
-    --accent-soft: #FBD3E2;
-    --line: #F3D2DE;
-    --field: #FFF8FB;
-    --hero1: #F7A8C5;
-    --hero2: #E0457B;
+    --bg: #0a0514;
+    --side: #120822;
+    --card: #180d2e;
+    --ink: #fbf3ff;
+    --muted: #cdb8e0;
+    --accent: #ff2e9a;
+    --accent-soft: rgba(255,46,154,.2);
+    --line: rgba(255,46,154,.38);
+    --field: #0f0820;
+    --hero1: #ff2e9a;
+    --hero2: #5b1670;
+    --neon-blue: #5fd8ff;
+    --neon-peach: #ffc8a2;
+    --neon-coral: #ff7f6e;
+    --on-accent: #16061f;
+    color-scheme: dark;
   }
   body.peach {
-    --bg: #E9D6C8;
-    --side: #F5EAE1;
-    --card: #F5EAE1;
-    --ink: #2E2A27;
-    --muted: #6E625A;
-    --accent: #B9735A;
-    --accent-soft: #EBD2C2;
-    --line: #D4BBAA;
-    --field: #FFFAF6;
-    --hero1: #D9A88F;
-    --hero2: #B9735A;
+    --bg: #14090a;
+    --side: #1c0f10;
+    --card: #211313;
+    --ink: #fff4ec;
+    --muted: #e0c3b3;
+    --accent: #ffa27a;
+    --accent-soft: rgba(255,162,122,.2);
+    --line: rgba(255,162,122,.38);
+    --field: #1a0e0e;
+    --hero1: #ffa27a;
+    --hero2: #6b2a3a;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--ink); line-height: 1.45;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(120,30,160,.35), transparent 40%),
+      radial-gradient(circle at 90% 35%, rgba(255,127,110,.12), transparent 35%),
+      var(--bg);
+    color: var(--ink); line-height: 1.45;
   }
   .app { display: grid; grid-template-columns: 210px 1fr; min-height: 100vh; }
   aside {
@@ -49,7 +58,7 @@
     padding: 9px 12px; border-radius: 10px; cursor: pointer;
   }
   nav button:hover { background: var(--accent-soft); }
-  nav button.active { background: var(--accent); color: #fff; }
+  nav button.active { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 14px rgba(255,46,154,.6); }
   .side-foot { margin-top: 20px; font-family: Georgia, serif; font-style: italic; color: var(--muted); font-size: .85rem; padding: 0 6px; }
   main { padding: 20px 24px 48px; }
   .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -60,21 +69,22 @@
     font: inherit; border: 1px solid var(--accent); background: var(--card);
     color: var(--ink); padding: 6px 14px; border-radius: 999px; cursor: pointer;
   }
-  .btn:hover { opacity: .85; }
-  .btn.primary { background: var(--accent); color: #fff; }
+  .btn:hover { opacity: 1; box-shadow: 0 0 12px var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
   section.tab { display: none; }
   section.tab.active { display: block; }
   .hero {
-    border-radius: 18px; padding: 26px; color: #fff; margin-bottom: 16px;
-    background: linear-gradient(120deg, var(--hero1), var(--hero2));
+    border-radius: 18px; padding: 26px; color: var(--ink); margin-bottom: 16px;
+    background: linear-gradient(120deg, rgba(255,46,154,.38), rgba(91,22,112,.85) 60%, rgba(95,216,255,.2));
+    border: 1px solid var(--line); box-shadow: 0 0 24px rgba(255,46,154,.25);
     display: grid; grid-template-columns: 1fr 150px; gap: 16px; align-items: center;
   }
-  .hero h2 { margin: 0; font-family: Georgia, serif; font-size: 2rem; line-height: 1.15; }
+  .hero h2 { margin: 0; font-family: Georgia, serif; font-size: 2rem; line-height: 1.15; color: #fff8ff; text-shadow: 0 0 14px rgba(255,46,154,.6); }
   .hero p { margin: 8px 0 14px; opacity: .95; }
-  .hero .btn { background: #fff; color: var(--accent); border-color: #fff; }
+  .hero .btn { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   .photo {
-    width: 150px; height: 170px; border-radius: 14px; background: rgba(255,255,255,.25);
-    border: 2px dashed rgba(255,255,255,.8); display: flex; align-items: center; justify-content: center;
+    width: 150px; height: 170px; border-radius: 14px; background: rgba(255,46,154,.14);
+    border: 2px dashed var(--neon-blue); display: flex; align-items: center; justify-content: center;
     overflow: hidden; cursor: pointer; text-align: center; font-size: .85rem;
   }
   .photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -88,9 +98,9 @@
   }
   .card h2 { margin: 0 0 10px; font-size: 1.15rem; font-family: Georgia, serif; }
   .two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
-  .affirm-card { background: var(--accent); color: #fff; border-radius: 14px; padding: 18px; }
+  .affirm-card { background: linear-gradient(135deg, #3d1466, #7a1fa2); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: 0 0 20px rgba(122,31,162,.35); }
   .affirm-card .affirm { font-family: Georgia, serif; font-style: italic; font-size: 1.1rem; margin: 8px 0 12px; }
-  .affirm-card .btn { background: #fff; color: var(--accent); border-color: #fff; }
+  .affirm-card .btn { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   input[type=text], input[type=number], textarea, select {
     font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--line);
     border-radius: 8px; padding: 6px 10px; width: 100%;
@@ -115,6 +125,85 @@
   .habit-grid .head { font-size: .8rem; color: var(--muted); text-align: center; }
   audio { width: 100%; margin-top: 8px; }
   .done-text { text-decoration: line-through; color: var(--muted); }
+
+  /* ===== Neon jam additions ===== */
+  :focus-visible { outline: 2px solid var(--neon-blue); outline-offset: 2px; }
+  .topbar h1 { text-shadow: 0 0 12px rgba(255,46,154,.5); }
+  section.tab.active { animation: tabIn .45s ease-out both; }
+  @keyframes tabIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* Cinematic hero */
+  .cine-hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    width: 100%; min-height: min(80vh, 660px);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(ellipse at 50% 35%, #6a1a7e 0%, #24083a 50%, #07030f 100%);
+  }
+  .cine-hero video {
+    position: absolute; inset: 0; z-index: -2;
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .cine-hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(7,3,15,.55) 0%, rgba(7,3,15,.5) 45%, rgba(7,3,15,.95) 100%),
+      radial-gradient(ellipse at center, transparent 35%, rgba(7,3,15,.75) 100%);
+  }
+  .cine-hero.video-failed video { display: none; }
+  .cine-content { position: relative; z-index: 1; padding: 48px 20px; max-width: 920px; }
+  .cine-eyebrow {
+    margin: 0 0 8px; font-family: "Trebuchet MS", system-ui, sans-serif; font-size: .9rem;
+    letter-spacing: 6px; text-transform: uppercase; color: var(--neon-peach);
+    text-shadow: 0 0 10px rgba(255,200,162,.6);
+  }
+  .cine-title {
+    margin: 0; font-family: Impact, "Arial Black", "Haettenschweiler", sans-serif;
+    font-size: clamp(6rem, 24vw, 15rem); line-height: .9; letter-spacing: 4px;
+    color: #fff8ff;
+    text-shadow: 0 0 6px #fff, 0 0 18px #ff2e9a, 0 0 42px #ff2e9a, 0 0 90px #ff7f6e;
+    animation: neonFlicker 7s infinite;
+  }
+  .cine-sub {
+    margin: 18px 0 0; font-family: Georgia, serif; font-style: italic;
+    font-size: clamp(1.1rem, 3.2vw, 1.6rem); color: var(--ink);
+    text-shadow: 0 0 12px rgba(95,216,255,.8), 0 2px 10px rgba(0,0,0,.7);
+  }
+  @keyframes neonFlicker { 0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; } 20%, 24%, 55% { opacity: .78; } }
+
+  /* Seamless three-video marquee: two identical .video-set groups, track moves -50% */
+  .marquee {
+    --gap: 16px;
+    position: relative; overflow: hidden; padding: 22px 0; touch-action: pan-y;
+    background: linear-gradient(90deg, #07030f, #1d0a33 50%, #07030f);
+    border-top: 1px solid rgba(255,46,154,.5); border-bottom: 1px solid rgba(95,216,255,.4);
+  }
+  .video-track {
+    display: flex; width: max-content;
+    animation: marqueeScroll 42s linear infinite; will-change: transform;
+  }
+  .video-set { display: flex; flex-shrink: 0; gap: var(--gap); padding-right: var(--gap); }
+  .video-set video {
+    flex: 0 0 auto; display: block;
+    width: clamp(220px, 28vw, 380px); height: clamp(150px, 19vw, 230px);
+    object-fit: cover; border-radius: 16px; background: #0d0519;
+    border: 1px solid rgba(255,46,154,.75);
+    box-shadow: 0 0 12px rgba(255,46,154,.55), 0 0 26px rgba(95,216,255,.25);
+  }
+  @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (hover: hover) and (pointer: fine) {
+    .marquee:hover .video-track { animation-play-state: paused; }
+  }
+  .marquee:active .video-track { animation-play-state: paused; }
+
+  @media (max-width: 600px) {
+    .cine-hero { min-height: 70vh; }
+    .marquee { --gap: 10px; padding: 14px 0; }
+    .video-set video { border-radius: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .video-track, .cine-title, section.tab.active { animation: none; }
+    .marquee { overflow-x: auto; }
+  }
   @media (max-width: 860px) {
     .app { grid-template-columns: 1fr; }
     aside { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
@@ -132,6 +221,42 @@
 </style>
 </head>
 <body>
+
+<!-- CINEMATIC HERO: Dance.MP4 with fallback gradient if the video cannot load -->
+<header class="cine-hero" id="cineHero">
+  <video id="heroVideo" src="Dance.MP4" autoplay muted loop playsinline preload="auto" aria-hidden="true"
+         onerror="this.closest('.cine-hero').classList.add('video-failed')"></video>
+  <div class="cine-content">
+    <p class="cine-eyebrow">Neon Jam Edition</p>
+    <h1 class="cine-title">2027</h1>
+    <p class="cine-sub">Plan it. Track it. Own it.</p>
+  </div>
+</header>
+
+<!-- VIDEO MARQUEE: three videos, duplicated for a seamless loop -->
+<section class="marquee" aria-label="Video highlights">
+  <div class="video-track">
+    <div class="video-set">
+      <video src="video1_no_watermark.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="video2_no_watermark.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="video3_no_watermark.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="video-set" aria-hidden="true">
+      <video src="video1_no_watermark.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="video2_no_watermark.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video src="video3_no_watermark.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Respect reduced motion: hold the hero and marquee videos still.
+  (function () {
+    if (!window.matchMedia || !matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll("#cineHero video, .marquee video").forEach(function (v) { v.pause(); });
+  })();
+</script>
+
 <div class="app">
 
 <aside>
@@ -168,7 +293,7 @@
       <div>
         <h2>Hey, <span id="nameOut">there</span>.<br>It's your year.</h2>
         <p>More peace. More purpose. More money. A beautiful life for me and my babies.</p>
-        <input type="text" id="nameIn" placeholder="Type your name" style="max-width:240px;background:#fff">
+        <input type="text" id="nameIn" placeholder="Type your name" style="max-width:240px">
       </div>
       <label class="photo" title="Add a photo">
         <span id="photoHint">Tap to add your photo</span>
@@ -190,7 +315,7 @@
         <div id="homeChecklist"></div>
       </div>
       <div class="affirm-card">
-        <div class="muted" style="color:#fff;opacity:.9">Daily affirmation</div>
+        <div class="muted" style="color:var(--neon-peach);opacity:.95">Daily affirmation</div>
         <div class="affirm" id="affirmText"></div>
         <button class="btn" onclick="nextAffirm()">Another one</button>
       </div>
