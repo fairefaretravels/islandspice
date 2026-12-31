@@ -307,6 +307,22 @@
 </div>
 
 <script>
+  // SAVE DATA
+  function saveData(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+  }
+
+  // LOAD DATA
+  function loadData(key) {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : null;
+  }
+
+  // DELETE DATA ONLY WHEN REQUESTED
+  function deleteData(key) {
+    localStorage.removeItem(key);
+  }
+
 (function () {
   var KEY = "life-planner-2027";
   var THEME_KEY = "life-planner-2027-theme";
