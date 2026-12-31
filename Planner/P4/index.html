@@ -239,20 +239,27 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--ink);color:var(-
   </div>
 </section>
 
-  <section class="video-marquee">
+  
+<section class="video-marquee">
   <div class="video-track">
 
-    <video src="video1_no_watermark.mp4" autoplay muted loop playsinline></video>
-    <video src="video2_no_watermark.mp4" autoplay muted loop playsinline></video>
-    <video src="video3_no_watermark.mp4" autoplay muted loop playsinline></video>
+    <!-- First video group -->
+    <div class="video-set">
+      <video src="video1_no_watermark.mp4" autoplay muted loop playsinline preload="auto"></video>
+      <video src="video2_no_watermark.mp4" autoplay muted loop playsinline preload="auto"></video>
+      <video src="video3_no_watermark.mp4" autoplay muted loop playsinline preload="auto"></video>
+    </div>
 
-    <!-- Duplicates create the seamless loop -->
-    <video src="video1_no_watermark.mp4" autoplay muted loop playsinline></video>
-    <video src="video2_no_watermark.mp4" autoplay muted loop playsinline></video>
-    <video src="video3_no_watermark.mp4" autoplay muted loop playsinline></video>
+    <!-- Exact duplicate for seamless looping -->
+    <div class="video-set" aria-hidden="true">
+      <video src="video1_no_watermark.mp4" autoplay muted loop playsinline preload="auto"></video>
+      <video src="video2_no_watermark.mp4" autoplay muted loop playsinline preload="auto"></video>
+      <video src="video3_no_watermark.mp4" autoplay muted loop playsinline preload="auto"></video>
+    </div>
 
   </div>
 </section>
+
 
   <nav id="nav"></nav>
   <main id="app"></main>
