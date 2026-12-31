@@ -9,14 +9,149 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);background-image:linear-gradient(rgba(23,23,26,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(23,23,26,.05) 1px,transparent 1px);background-size:28px 28px}
 .wrap{max-width:1040px;margin:0 auto;padding:22px 16px 70px}
-.hero{position:relative;height:280px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);margin:0 0 22px;overflow:hidden;background:var(--cobalt)}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,var(--cobalt) 0 18px,#1d39b8 18px 36px);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:13px;padding:20px;text-align:center}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(23,23,26,.85))}
-.hero-text{position:absolute;left:22px;right:22px;bottom:16px;color:var(--paper)}
-.hero .year{font-size:96px;font-weight:900;margin:0;letter-spacing:-3px;line-height:.9;color:var(--paper);text-shadow:none;animation:none}
-.hero .sub{margin:4px 0 0;color:var(--lime);font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
-@media(max-width:700px){.hero{height:230px}.hero .year{font-size:64px}}
+
+/* ===== CINEMATIC HERO VIDEO ===== */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 75vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080713;
+  isolation: isolate;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 7, 19, 0.18),
+    rgba(8, 7, 19, 0.72)
+  );
+  z-index: -1;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero-text .year {
+  margin: 0;
+  color: #fff0f7;
+  font-size: clamp(5rem, 18vw, 13rem);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  text-shadow:
+    0 0 12px #ff77c8,
+    0 0 30px #ff3ca6,
+    0 0 65px rgba(255, 60, 166, 0.75);
+}
+
+.hero-text .sub {
+  color: #ffd4ed;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow: 0 0 14px #ff3ca6;
+}
+
+.hero-fallback {
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  color: #ffd4ed;
+  background: #080713;
+  z-index: 1;
+}
+
+/* ===== SEAMLESS VIDEO SCROLL ===== */
+.video-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 24px 0;
+  background: #090817;
+}
+
+.video-track {
+  display: flex;
+  width: max-content;
+  animation: videoScroll 35s linear infinite;
+  will-change: transform;
+}
+
+.video-set {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
+}
+
+.video-set video {
+  display: block;
+  width: clamp(220px, 32vw, 420px);
+  height: clamp(145px, 22vw, 260px);
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 119, 200, 0.65);
+  box-shadow:
+    0 0 12px rgba(255, 60, 166, 0.35),
+    0 0 28px rgba(255, 60, 166, 0.15);
+}
+
+.video-marquee:hover .video-track {
+  animation-play-state: paused;
+}
+
+@keyframes videoScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-track {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 60vh;
+  }
+
+  .video-set {
+    gap: 12px;
+    padding-right: 12px;
+  }
+
+  .video-set video {
+    width: 75vw;
+    height: 190px;
+  }
+}
+
 nav{display:flex;flex-wrap:wrap;margin:0 0 24px;border:2px solid var(--ink);width:fit-content;max-width:100%;background:#fff}
 nav button{font:inherit;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--ink);background:transparent;border:0;border-right:2px solid var(--ink);padding:10px 14px;cursor:pointer}
 nav button:last-child{border-right:0}
@@ -87,11 +222,36 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--ink);color:var(-
 <body>
 <div class="wrap">
 <section class="hero">
-  <video class="hero-video" src="vidbot.mp4" autoplay muted loop playsinline preload="auto"
-    poster="" onerror="this.style.display='none';document.getElementById('heroFallback').style.display='flex'"></video>
-  <div class="hero-fallback" id="heroFallback" style="display:none">Add vidbot.mp4 next to this page to play the hero video</div>
+  <video class="hero-video" src="vidbot.MP4"
+    autoplay muted loop playsinline preload="auto"
+    onerror="this.style.display='none';document.getElementById('heroFallback').style.display='flex'">
+  </video>
+
+  <div class="hero-fallback" id="heroFallback" style="display:none">
+    Add vidbot.MP4 next to this page to play the hero video
+  </div>
+
   <div class="hero-shade"></div>
-  <div class="hero-text"><h1 class="year">2027</h1><div class="sub">Plan it. Track it. Own it.</div></div>
+
+  <div class="hero-text">
+    <h1 class="year">2027</h1>
+    <div class="sub">Plan it. Track it. Own it.</div>
+  </div>
+</section>
+
+  <section class="video-marquee">
+  <div class="video-track">
+
+    <video src="video1_no_watermark.mp4" autoplay muted loop playsinline></video>
+    <video src="video2_no_watermark.mp4" autoplay muted loop playsinline></video>
+    <video src="video3_no_watermark.mp4" autoplay muted loop playsinline></video>
+
+    <!-- Duplicates create the seamless loop -->
+    <video src="video1_no_watermark.mp4" autoplay muted loop playsinline></video>
+    <video src="video2_no_watermark.mp4" autoplay muted loop playsinline></video>
+    <video src="video3_no_watermark.mp4" autoplay muted loop playsinline></video>
+
+  </div>
 </section>
 
   <nav id="nav"></nav>
