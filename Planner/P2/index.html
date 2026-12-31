@@ -1,0 +1,1115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06141a">
+<title>2027 | The Strategy</title>
+
+<style>
+:root{
+  --bg:#06141a;
+  --panel:#0c2129;
+  --edge:#c9a35c;
+  --gold:#ffd27a;
+  --teal:#2fd3b5;
+  --text:#eaf6f1;
+  --muted:#8fb3a8;
+  --rose:#ff7fa8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--text);
+  background:radial-gradient(ellipse at top,#0d3b44 0%,var(--bg) 65%) fixed;
+  overflow-x:hidden;
+}
+.wrap{
+  max-width:1000px;
+  margin:auto;
+  padding:20px 14px 60px;
+}
+header{text-align:center;padding:20px 0 8px}
+.year{
+  font-size:clamp(55px,12vw,90px);
+  margin:0;
+  letter-spacing:7px;
+  color:var(--gold);
+  text-shadow:0 0 18px rgba(255,210,122,.45);
+}
+.sub{
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+.edition{
+  margin-top:12px;
+  color:var(--rose);
+  letter-spacing:3px;
+  font-size:12px;
+}
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin:24px 0;
+}
+nav button{
+  font:inherit;
+  font-size:12px;
+  color:var(--muted);
+  background:#102a32;
+  border:1px solid rgba(201,163,92,.3);
+  border-radius:30px;
+  padding:9px 13px;
+  cursor:pointer;
+}
+nav button.on{
+  color:#1a1206;
+  background:linear-gradient(135deg,#ffe6a8,#c9a35c);
+  border-color:transparent;
+}
+.card{
+  position:relative;
+  background:linear-gradient(155deg,#103039,#0a1f26);
+  border:1px solid rgba(201,163,92,.3);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow:0 10px 28px rgba(0,0,0,.3);
+}
+h2{
+  color:var(--gold);
+  font-size:20px;
+  font-weight:normal;
+  letter-spacing:1px;
+  margin:0 0 12px;
+}
+h3{
+  color:var(--teal);
+  font-size:15px;
+  margin:14px 0 8px;
+}
+p{line-height:1.6}
+.muted{color:var(--muted);font-size:13px}
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.row{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+input,textarea,select{
+  font:inherit;
+  color:var(--text);
+  background:#06141a;
+  border:1px solid rgba(201,163,92,.35);
+  border-radius:9px;
+  padding:10px;
+  outline:none;
+  max-width:100%;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--gold);
+}
+textarea{
+  width:100%;
+  min-height:105px;
+  resize:vertical;
+}
+button.btn{
+  font:inherit;
+  font-size:13px;
+  font-weight:bold;
+  color:#1a1206;
+  background:linear-gradient(135deg,#ffe6a8,#c9a35c);
+  border:0;
+  border-radius:9px;
+  padding:10px 15px;
+  cursor:pointer;
+}
+button.ghost{
+  background:transparent;
+  color:var(--muted);
+  border:1px solid rgba(201,163,92,.35);
+}
+button.x{
+  background:none;
+  border:0;
+  color:var(--rose);
+  font-size:18px;
+  cursor:pointer;
+}
+ul{list-style:none;padding:0;margin:0}
+li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px dashed rgba(201,163,92,.2);
+}
+li .txt{flex:1}
+li.done .txt{
+  text-decoration:line-through;
+  opacity:.5;
+}
+input[type=checkbox]{
+  width:18px;
+  height:18px;
+  accent-color:var(--teal);
+}
+.big{
+  font-size:28px;
+  color:var(--gold);
+  font-weight:bold;
+}
+.pbar{
+  height:9px;
+  background:#041015;
+  border-radius:20px;
+  overflow:hidden;
+  margin:10px 0;
+}
+.pbar i{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+}
+.track{
+  position:relative;
+  height:18px;
+  background:#041015;
+  border-radius:20px;
+  overflow:hidden;
+  margin:18px 0;
+}
+.fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+  transition:width .5s;
+}
+.tiles{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:15px;
+}
+.tile{
+  padding:12px 5px;
+  text-align:center;
+  border:1px solid rgba(201,163,92,.2);
+  border-radius:10px;
+  color:var(--muted);
+  font-size:11px;
+}
+.tile b{
+  display:block;
+  font-size:19px;
+  color:var(--gold);
+}
+.tile.on{border-color:var(--gold)}
+.glasses{
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+}
+.glass{
+  width:36px;
+  height:55px;
+  border:2px solid #8fe6ff;
+  border-radius:3px 3px 10px 10px;
+  background:#06141a;
+  cursor:pointer;
+  overflow:hidden;
+  position:relative;
+}
+.water{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:0;
+  background:#248bc0;
+  transition:height .3s;
+}
+.glass.full .water{height:100%}
+.months{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+.mon{
+  background:rgba(0,0,0,.2);
+  padding:9px;
+  border-radius:10px;
+}
+.mon h4{
+  text-align:center;
+  color:var(--gold);
+  margin:0 0 8px;
+}
+.dow,.days{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:2px;
+  text-align:center;
+}
+.dow span{font-size:9px;color:var(--muted)}
+.days button{
+  background:none;
+  color:var(--text);
+  border:0;
+  border-radius:5px;
+  padding:5px 0;
+  cursor:pointer;
+}
+.days button.ev{
+  background:var(--gold);
+  color:#06141a;
+}
+.days button.sel{outline:2px solid var(--teal)}
+.days button.blank{visibility:hidden}
+.habit{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:7px 0;
+  border-bottom:1px dashed rgba(201,163,92,.2);
+}
+.habit .name{flex:1}
+.dot{
+  width:27px;
+  height:27px;
+  border-radius:50%;
+  border:1px solid var(--edge);
+  background:#06141a;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:10px;
+}
+.dot.on{
+  background:var(--teal);
+  color:#06141a;
+}
+.sequence{
+  color:var(--gold);
+  font-family:Consolas,monospace;
+  font-size:23px;
+  letter-spacing:2px;
+  overflow-wrap:anywhere;
+  margin:12px 0;
+}
+.code-entry{
+  background:rgba(0,0,0,.2);
+  border:1px solid rgba(201,163,92,.2);
+  border-radius:12px;
+  padding:14px;
+  margin:12px 0;
+}
+.quote{
+  border-left:3px solid var(--gold);
+  padding:8px 0 8px 14px;
+  color:var(--gold);
+  font-style:italic;
+  font-size:17px;
+}
+.reset-box{
+  background:rgba(47,211,181,.07);
+  border-radius:10px;
+  padding:13px;
+  margin-top:10px;
+}
+.toast{
+  position:fixed;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#103039;
+  border:1px solid var(--gold);
+  padding:10px 16px;
+  border-radius:20px;
+  font-size:13px;
+  opacity:0;
+  transition:opacity .3s;
+  pointer-events:none;
+  z-index:10;
+}
+.toast.show{opacity:1}
+@media(max-width:700px){
+  .grid2{grid-template-columns:1fr}
+  .months{grid-template-columns:repeat(2,1fr)}
+  nav{justify-content:flex-start}
+  nav button{font-size:11px;padding:8px 10px}
+}
+@media(max-width:400px){
+  .months{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+<header>
+  <h1 class="year">2027</h1>
+  <div class="sub">Plan it. Build it. Live it.</div>
+  <div class="edition">THE STRATEGY EDITION</div>
+</header>
+
+<nav id="nav"></nav>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+const KEY='planner2027.strategy.v1';
+
+const MONTHS=[
+'January','February','March','April','May','June',
+'July','August','September','October','November','December'
+];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const HABIT_DAYS=['M','T','W','T','F','S','S'];
+
+const TABS=[
+['home','Overview'],
+['calendar','Calendar'],
+['daily','Daily Plan'],
+['goals','Goals & Habits'],
+['money','Money'],
+['family','Family'],
+['brain','Weekly Reset'],
+['code','Grabovoi Codes'],
+['zig','Zig Ziglar'],
+['backup','Backup']
+];
+
+const GRABOVOI_CODES=[
+{name:'Immediate solution',code:'741',focus:'Clarity and finding a way forward.'},
+{name:'Financial opportunity',code:'520 741 8',focus:'A symbolic focus on financial opportunities.'},
+{name:'Financial growth',code:'318 798',focus:'A symbolic focus on financial goals.'},
+{name:'Love and relationships',code:'888 412 1289018',focus:'A reflection on connection and healthy relationships.'},
+{name:'Protection',code:'8888',focus:'A personal intention for safety and peace.'},
+{name:'Self-confidence',code:'517 489 719841',focus:'A reflection on confidence and self-belief.'},
+{name:'Inner peace',code:'1001105010',focus:'A reflection on calm and emotional balance.'},
+{name:'Positive outlook',code:'1888948',focus:'A reminder to focus on constructive thinking.'},
+{name:'Business success',code:'289 471 317',focus:'A symbolic focus on business development.'},
+{name:'Personal growth',code:'719 31',focus:'A reflection on learning and development.'}
+];
+
+const ZIG_STUDY=[
+{
+title:'Define Success',
+quote:'Don’t become a wandering generality. Be a meaningful specific.',
+lesson:'A goal needs a clear destination. Vague wishes do not provide a useful plan.',
+action:'Write three specific outcomes you want to achieve in 2027.'
+},
+{
+title:'Set Goals',
+quote:'',
+lesson:'Break large goals into smaller steps. Make progress measurable and review it regularly.',
+action:'Choose one major goal and divide it into monthly, weekly and daily actions.'
+},
+{
+title:'Daily Discipline',
+quote:'',
+lesson:'Motivation may get you started, but consistent habits help you continue.',
+action:'Choose three daily actions that move your most important goal forward.'
+},
+{
+title:'Go the Extra Mile',
+quote:'There are no traffic jams on the extra mile.',
+lesson:'Preparation, service and consistent effort can separate average work from excellent work.',
+action:'Identify one way to improve the quality of your work this week.'
+},
+{
+title:'Personal Responsibility',
+quote:'',
+lesson:'Take responsibility for the decisions and actions within your control.',
+action:'Identify one problem you can address without waiting for somebody else.'
+},
+{
+title:'Attitude and Perspective',
+quote:'',
+lesson:'Your attitude influences how you respond to challenges. It does not eliminate the challenges.',
+action:'Write down one obstacle and three constructive ways to respond.'
+},
+{
+title:'Relationships and Family',
+quote:'',
+lesson:'Achievement should not come at the expense of the people who matter most.',
+action:'Schedule meaningful family time before filling your calendar with work.'
+},
+{
+title:'Become a Goal Achiever',
+quote:'',
+lesson:'Review your progress, celebrate completed milestones and revise goals when circumstances change.',
+action:'Review one unfinished goal. Decide whether to complete, revise or remove it.'
+}
+];
+
+function defaults(){
+return {
+tab:'home',
+day:'2027-01-01',
+week:1,
+events:{},
+tasks:{},
+hydro:{},
+goals:[],
+habits:[],
+income:[],
+savings:{goal:10000,saved:0},
+budget:[],
+family:[],
+famPlan:[],
+brain:'',
+reset:[false,false,false,false,false],
+resetDone:'',
+grabovoiLog:[],
+zigNotes:''
+};
+}
+
+function load(){
+try{
+const old=localStorage.getItem(KEY);
+if(old)return Object.assign(defaults(),JSON.parse(old));
+}catch(e){}
+return defaults();
+}
+
+let S=load();
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(S));
+}
+
+function esc(s){
+return String(s==null?'':s).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function num(v){
+const n=parseFloat(v);
+return Number.isFinite(n)?n:0;
+}
+
+function money(v){
+return '$'+num(v).toLocaleString('en-US',{maximumFractionDigits:2});
+}
+
+function toast(msg){
+const t=document.getElementById('toast');
+t.textContent=msg;
+t.classList.add('show');
+clearTimeout(toast.timer);
+toast.timer=setTimeout(()=>t.classList.remove('show'),1700);
+}
+
+function commit(msg){
+save();
+render();
+if(msg)toast(msg);
+}
+
+function tasksForDay(){
+S.tasks[S.day]=S.tasks[S.day]||[];
+return S.tasks[S.day];
+}
+
+function eventsForDay(){
+S.events[S.day]=S.events[S.day]||[];
+return S.events[S.day];
+}
+
+function listFor(name){
+const map={
+tasks:tasksForDay,
+events:eventsForDay,
+goals:()=>S.goals,
+zig:()=>[],
+famPlan:()=>S.famPlan,
+budget:()=>S.budget,
+income:()=>S.income,
+family:()=>S.family
+};
+return map[name]?map[name]():null;
+}
+
+function renderList(name,arr,checkable=false){
+if(!arr.length)return '<p class="muted">Nothing here yet.</p>';
+return `<ul>${arr.map((item,i)=>`
+<li class="${item.done?'done':''}">
+${checkable?`<input type="checkbox" ${item.done?'checked':''} data-act="toggle" data-arg="${name}|${i}">`:''}
+<span class="txt">${esc(item.t||item.name||item.label)}</span>
+<button class="x" data-act="delete" data-arg="${name}|${i}">×</button>
+</li>`).join('')}</ul>`;
+}
+
+function progress(){
+const items=S.goals;
+if(!items.length)return 0;
+return Math.round(items.filter(x=>x.done).length/items.length*100);
+}
+
+const views={};
+
+views.home=()=>{
+const pct=progress();
+const hyd=S.hydro[S.day]||0;
+const savingsPct=S.savings.goal?Math.min(100,Math.round(S.savings.saved/S.savings.goal*100)):0;
+const milestones=[10,25,50,75,90,100];
+
+return `
+<div class="card">
+<h2>2027 Progress</h2>
+<p class="muted">Progress comes from goals completed, not goals written down.</p>
+<div class="track"><div class="fill" style="width:${pct}%"></div></div>
+<div class="row" style="justify-content:space-between">
+<span class="big">${pct}%</span>
+<span class="muted">${S.goals.filter(g=>g.done).length} of ${S.goals.length} goals completed</span>
+</div>
+<div class="tiles">
+${milestones.map(n=>`<div class="tile ${pct>=n?'on':''}"><b>${n}%</b>Milestone</div>`).join('')}
+</div>
+</div>
+
+<div class="grid2">
+<div class="card">
+<h2>Today's Hydration</h2>
+<div class="glasses">
+${[1,2,3,4,5,6,7,8].map(i=>`
+<div class="glass ${i<=hyd?'full':''}" data-act="hydro" data-arg="${i}">
+<div class="water"></div>
+</div>`).join('')}
+</div>
+<p class="muted" style="text-align:center">${hyd}/8 glasses</p>
+</div>
+
+<div class="card">
+<h2>Savings Progress</h2>
+<div class="big">${money(S.savings.saved)}</div>
+<div class="pbar"><i style="width:${savingsPct}%"></i></div>
+<p class="muted">${savingsPct}% of ${money(S.savings.goal)} goal</p>
+</div>
+</div>
+
+<div class="card">
+<h2>Today's Priorities</h2>
+<p class="muted">${esc(S.day)}</p>
+${renderList('tasks',tasksForDay(),true)}
+</div>`;
+};
+
+views.calendar=()=>{
+const months=MONTHS.map((name,m)=>{
+const first=new Date(2027,m,1).getDay();
+const count=new Date(2027,m+1,0).getDate();
+let cells='';
+for(let i=0;i<first;i++)cells+='<button class="blank"></button>';
+for(let d=1;d<=count;d++){
+const key=`2027-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const has=(S.events[key]||[]).length>0;
+cells+=`<button class="${has?'ev':''} ${S.day===key?'sel':''}" data-act="pick" data-arg="${key}">${d}</button>`;
+}
+return `<div class="mon"><h4>${name}</h4><div class="dow">${DOW.map(d=>`<span>${d[0]}</span>`).join('')}</div><div class="days">${cells}</div></div>`;
+}).join('');
+
+return `
+<div class="card"><h2>2027 Calendar</h2><p class="muted">Select a date to plan events and appointments.</p></div>
+<div class="card"><div class="months">${months}</div></div>
+<div class="card">
+<h2>Events for ${esc(S.day)}</h2>
+<div class="row">
+<input id="eventInput" placeholder="Add an event" style="flex:1">
+<button class="btn" data-act="add" data-arg="events">Add</button>
+</div>
+${renderList('events',eventsForDay())}
+</div>`;
+};
+
+views.daily=()=>`
+<div class="card">
+<h2>Daily Planner</h2>
+<div class="row">
+<label class="muted">Date</label>
+<input type="date" min="2027-01-01" max="2027-12-31" value="${S.day}" data-change="day">
+</div>
+</div>
+<div class="grid2">
+<div class="card">
+<h2>Schedule</h2>
+<div class="row">
+<input id="eventInput" placeholder="Appointment or event" style="flex:1">
+<button class="btn" data-act="add" data-arg="events">Add</button>
+</div>
+${renderList('events',eventsForDay())}
+</div>
+<div class="card">
+<h2>Tasks</h2>
+<div class="row">
+<input id="taskInput" placeholder="Add a task" style="flex:1">
+<button class="btn" data-act="add" data-arg="tasks">Add</button>
+</div>
+${renderList('tasks',tasksForDay(),true)}
+</div>
+</div>`;
+
+views.goals=()=>{
+const habitRows=S.habits.map((h,hi)=>{
+const days=h.weeks?.[S.week]||[false,false,false,false,false,false,false];
+return `<div class="habit">
+<span class="name">${esc(h.name)}</span>
+${days.map((v,di)=>`<button class="dot ${v?'on':''}" data-act="habit" data-arg="${hi},${di}">${HABIT_DAYS[di]}</button>`).join('')}
+<button class="x" data-act="delete" data-arg="habits|${hi}">×</button>
+</div>`;
+}).join('');
+
+return `
+<div class="grid2">
+<div class="card">
+<h2>2027 Goals</h2>
+<div class="row">
+<input id="goalInput" placeholder="Write a specific goal" style="flex:1">
+<button class="btn" data-act="add" data-arg="goals">Add</button>
+</div>
+${renderList('goals',S.goals,true)}
+</div>
+<div class="card">
+<h2>Weekly Habits</h2>
+<div class="row">
+<label class="muted">Week</label>
+<input type="number" min="1" max="52" value="${S.week}" data-change="week" style="width:90px">
+</div>
+<div class="row" style="margin-top:12px">
+<input id="habitInput" placeholder="New habit" style="flex:1">
+<button class="btn" data-act="add" data-arg="habits">Add</button>
+</div>
+${habitRows||'<p class="muted">Add a habit to begin tracking.</p>'}
+</div>
+</div>`;
+};
+
+views.money=()=>{
+const income=S.income.reduce((a,b)=>a+num(b.amount),0);
+const spent=S.budget.reduce((a,b)=>a+num(b.spent),0);
+const limits=S.budget.reduce((a,b)=>a+num(b.limit),0);
+const pct=S.savings.goal?Math.min(100,S.savings.saved/S.savings.goal*100):0;
+
+return `
+<div class="grid2">
+<div class="card">
+<h2>Income Tracker</h2>
+<div class="big">${money(income)}</div>
+<div class="row">
+<input id="incomeName" placeholder="Income source" style="flex:1">
+<input id="incomeAmount" type="number" placeholder="Amount" style="width:100px">
+<button class="btn" data-act="add" data-arg="income">Add</button>
+</div>
+${S.income.map((x,i)=>`
+<li><span class="txt">${esc(x.label)}: ${money(x.amount)}</span>
+<button class="x" data-act="delete" data-arg="income|${i}">×</button></li>`).join('')}
+</div>
+
+<div class="card">
+<h2>Savings Goal</h2>
+<label class="muted">Target</label>
+<input type="number" value="${S.savings.goal}" data-change="savingsGoal">
+<label class="muted">Saved</label>
+<input type="number" value="${S.savings.saved}" data-change="savingsSaved">
+<div class="pbar"><i style="width:${pct}%"></i></div>
+<p class="muted">${Math.round(pct)}% of goal reached</p>
+</div>
+</div>
+
+<div class="card">
+<h2>Budget</h2>
+<p class="muted">Budgeted: ${money(limits)} | Spent: ${money(spent)} | Remaining: ${money(limits-spent)}</p>
+<div class="row">
+<input id="budgetName" placeholder="Category" style="flex:1">
+<input id="budgetLimit" type="number" placeholder="Limit" style="width:90px">
+<input id="budgetSpent" type="number" placeholder="Spent" style="width:90px">
+<button class="btn" data-act="add" data-arg="budget">Add</button>
+</div>
+${S.budget.map((b,i)=>`
+<li><span class="txt">${esc(b.name)}: ${money(b.spent)} / ${money(b.limit)}</span>
+<button class="x" data-act="delete" data-arg="budget|${i}">×</button></li>`).join('')}
+</div>`;
+};
+
+views.family=()=>`
+<div class="grid2">
+<div class="card">
+<h2>Family Details</h2>
+<div class="row">
+<input id="familyName" placeholder="Name" style="flex:1">
+<input id="familyNote" placeholder="Birthday or note" style="flex:1">
+<button class="btn" data-act="add" data-arg="family">Add</button>
+</div>
+${S.family.map((f,i)=>`
+<li><span class="txt"><b>${esc(f.name)}</b> ${esc(f.note)}</span>
+<button class="x" data-act="delete" data-arg="family|${i}">×</button></li>`).join('')}
+</div>
+<div class="card">
+<h2>Family Plans</h2>
+<div class="row">
+<input id="familyPlanInput" placeholder="Activity or plan" style="flex:1">
+<button class="btn" data-act="add" data-arg="famPlan">Add</button>
+</div>
+${renderList('famPlan',S.famPlan,true)}
+</div>
+</div>`;
+
+views.brain=()=>`
+<div class="grid2">
+<div class="card">
+<h2>Brain Dump</h2>
+<p class="muted">Get everything out of your head. Organize it later.</p>
+<textarea data-change="brain" placeholder="Ideas, concerns, plans, reminders...">${esc(S.brain)}</textarea>
+</div>
+<div class="card">
+<h2>Weekly Reset</h2>
+<p class="muted">Last reset: ${esc(S.resetDone||'Not yet recorded')}</p>
+${[
+'Clear and organize messages',
+'Review last week',
+'Choose three priorities',
+'Review budget and savings',
+'Schedule family time'
+].map((item,i)=>`
+<li class="${S.reset[i]?'done':''}">
+<input type="checkbox" ${S.reset[i]?'checked':''} data-act="reset" data-arg="${i}">
+<span class="txt">${item}</span>
+</li>`).join('')}
+<button class="btn" style="margin-top:14px" data-act="finishReset">Complete reset</button>
+</div>
+</div>`;
+
+views.code=()=>{
+return `
+<div class="card">
+<h2>Grabovoi Numerical Codes</h2>
+<p class="muted">A reference collection of numerical sequences circulated in Grabovoi-related spiritual practices.</p>
+<div class="reset-box">
+<b>Important note</b>
+<p class="muted">These sequences have not been scientifically shown to create wealth, cure illness, protect people or guarantee outcomes. Use this section for personal reflection, not as a substitute for medical care or practical decisions.</p>
+</div>
+</div>
+
+<div class="card">
+<h2>Sequence Library</h2>
+${GRABOVOI_CODES.map((c,i)=>`
+<div class="code-entry">
+<div class="muted">CODE ${String(i+1).padStart(2,'0')}</div>
+<h3>${esc(c.name)}</h3>
+<div class="sequence">${esc(c.code)}</div>
+<p class="muted">${esc(c.focus)}</p>
+<button class="btn ghost" data-act="copyCode" data-arg="${i}">Copy code</button>
+</div>`).join('')}
+</div>
+
+<div class="card">
+<h2>Intention Journal</h2>
+<label class="muted">Select a sequence</label>
+<select id="grabCode" style="width:100%;margin:7px 0">
+${GRABOVOI_CODES.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('')}
+</select>
+<label class="muted">My intention</label>
+<textarea id="grabIntention" placeholder="What am I focusing on?"></textarea>
+<label class="muted">My practical action</label>
+<textarea id="grabAction" placeholder="What action will I take?"></textarea>
+<button class="btn" style="margin-top:12px" data-act="saveIntention">Save intention</button>
+</div>
+
+<div class="card">
+<h2>Saved Intentions</h2>
+${S.grabovoiLog.length?S.grabovoiLog.map((x,i)=>`
+<div class="code-entry">
+<div class="muted">${esc(x.date)}</div>
+<h3>${esc(x.name)}</h3>
+<div class="sequence">${esc(x.code)}</div>
+<p>${esc(x.intention)}</p>
+<p class="muted"><b>Practical action:</b> ${esc(x.action)}</p>
+<button class="x" data-act="deleteGrab" data-arg="${i}">Remove</button>
+</div>`).join(''):'<p class="muted">No saved intentions yet.</p>'}
+</div>`;
+};
+
+views.zig=()=>`
+<div class="card">
+<h2>Zig Ziglar Study</h2>
+<p class="muted">A study of goal setting, discipline, responsibility, relationships and achievement.</p>
+<div class="reset-box">
+<b>Study principle</b>
+<p class="muted">Use motivation to get started. Use a plan, consistent action and accountability to keep moving.</p>
+</div>
+</div>
+
+${ZIG_STUDY.map((x,i)=>`
+<div class="card">
+<div class="muted">LESSON ${String(i+1).padStart(2,'0')}</div>
+<h2>${esc(x.title)}</h2>
+${x.quote?`<div class="quote">${esc(x.quote)}</div>`:''}
+<h3>What it means</h3>
+<p>${esc(x.lesson)}</p>
+<div class="reset-box">
+<b>Put it into action</b>
+<p class="muted">${esc(x.action)}</p>
+</div>
+</div>`).join('')}
+
+<div class="card">
+<h2>My Study Notes</h2>
+<textarea data-change="zigNotes" placeholder="What did I learn? What will I apply?">${esc(S.zigNotes)}</textarea>
+</div>`;
+
+views.backup=()=>`
+<div class="card">
+<h2>Planner Backup</h2>
+<p class="muted">Your planner saves automatically in this browser. Download a backup regularly so you do not lose your work.</p>
+<button class="btn" data-act="export">Download backup</button>
+</div>
+<div class="card">
+<h2>Restore Planner</h2>
+<p class="muted">Choose a previously downloaded planner backup. This replaces the current planner data.</p>
+<input type="file" accept="application/json" id="importFile">
+</div>
+<div class="card">
+<h2>Clear Planner</h2>
+<p class="muted">This permanently clears planner data stored in this browser.</p>
+<button class="btn ghost" data-act="wipe">Clear all data</button>
+</div>`;
+
+function render(){
+document.getElementById('nav').innerHTML=TABS.map(([key,label])=>
+`<button class="${S.tab===key?'on':''}" data-act="tab" data-arg="${key}">${label}</button>`
+).join('');
+document.getElementById('app').innerHTML=views[S.tab]();
+}
+
+function addItem(name){
+const val=id=>document.getElementById(id)?.value.trim()||'';
+
+if(name==='events'){
+const t=val('eventInput');
+if(!t)return;
+eventsForDay().push({t});
+}
+else if(name==='tasks'){
+const t=val('taskInput');
+if(!t)return;
+tasksForDay().push({t,done:false});
+}
+else if(name==='goals'){
+const t=val('goalInput');
+if(!t)return;
+S.goals.push({t,done:false});
+}
+else if(name==='habits'){
+const t=val('habitInput');
+if(!t)return;
+S.habits.push({name:t,weeks:{}});
+}
+else if(name==='income'){
+const label=val('incomeName');
+const amount=num(document.getElementById('incomeAmount')?.value);
+if(!label&&!amount)return;
+S.income.push({label:label||'Income',amount});
+}
+else if(name==='budget'){
+const nameValue=val('budgetName');
+if(!nameValue)return;
+S.budget.push({
+name:nameValue,
+limit:num(document.getElementById('budgetLimit')?.value),
+spent:num(document.getElementById('budgetSpent')?.value)
+});
+}
+else if(name==='family'){
+const nameValue=val('familyName');
+if(!nameValue)return;
+S.family.push({name:nameValue,note:val('familyNote')});
+}
+else if(name==='famPlan'){
+const t=val('familyPlanInput');
+if(!t)return;
+S.famPlan.push({t,done:false});
+}
+commit('Added');
+}
+
+document.addEventListener('click',e=>{
+const el=e.target.closest('[data-act]');
+if(!el)return;
+const act=el.dataset.act;
+const arg=el.dataset.arg||'';
+
+if(act==='tab'){
+S.tab=arg;
+return commit();
+}
+if(act==='pick'){
+S.day=arg;
+S.tab='daily';
+return commit();
+}
+if(act==='hydro'){
+const n=Number(arg);
+const current=S.hydro[S.day]||0;
+S.hydro[S.day]=current===n?n-1:n;
+return commit();
+}
+if(act==='add')return addItem(arg);
+
+if(act==='toggle'){
+const [name,index]=arg.split('|');
+const arr=listFor(name);
+if(arr?.[index])arr[index].done=!arr[index].done;
+return commit();
+}
+if(act==='delete'){
+const [name,index]=arg.split('|');
+if(name==='habits')S.habits.splice(Number(index),1);
+else{
+const arr=listFor(name);
+if(arr)arr.splice(Number(index),1);
+}
+return commit('Removed');
+}
+if(act==='habit'){
+const [hi,di]=arg.split(',').map(Number);
+const h=S.habits[hi];
+if(!h)return;
+h.weeks=h.weeks||{};
+h.weeks[S.week]=h.weeks[S.week]||[false,false,false,false,false,false,false];
+h.weeks[S.week][di]=!h.weeks[S.week][di];
+return commit();
+}
+if(act==='reset'){
+S.reset[Number(arg)]=!S.reset[Number(arg)];
+return commit();
+}
+if(act==='finishReset'){
+S.resetDone=new Date().toLocaleDateString();
+S.reset=[false,false,false,false,false];
+return commit('Reset recorded');
+}
+if(act==='copyCode'){
+const item=GRABOVOI_CODES[Number(arg)];
+if(!item)return;
+if(navigator.clipboard?.writeText){
+navigator.clipboard.writeText(item.code).then(()=>toast('Copied')).catch(()=>toast('Copy unavailable'));
+}else toast('Copy unavailable in this browser');
+return;
+}
+if(act==='saveIntention'){
+const index=Number(document.getElementById('grabCode').value);
+const item=GRABOVOI_CODES[index];
+const intention=document.getElementById('grabIntention').value.trim();
+const action=document.getElementById('grabAction').value.trim();
+if(!intention||!action)return toast('Complete both fields');
+S.grabovoiLog.unshift({
+name:item.name,
+code:item.code,
+intention,
+action,
+date:new Date().toLocaleDateString()
+});
+return commit('Intention saved');
+}
+if(act==='deleteGrab'){
+S.grabovoiLog.splice(Number(arg),1);
+return commit('Entry removed');
+}
+if(act==='export'){
+const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download='2027-strategy-planner-backup.json';
+a.click();
+URL.revokeObjectURL(url);
+return;
+}
+if(act==='wipe'){
+if(confirm('Permanently clear all planner data stored in this browser?')){
+S=defaults();
+return commit('Planner cleared');
+}
+}
+});
+
+document.addEventListener('change',e=>{
+const el=e.target;
+const key=el.dataset.change;
+
+if(key==='day'){
+S.day=el.value||S.day;
+return commit();
+}
+if(key==='week'){
+S.week=Math.min(52,Math.max(1,Number(el.value)||1));
+return commit();
+}
+if(key==='savingsGoal'){
+S.savings.goal=num(el.value);
+return commit();
+}
+if(key==='savingsSaved'){
+S.savings.saved=num(el.value);
+return commit();
+}
+if(key==='brain'){
+S.brain=el.value;
+save();
+return;
+}
+if(el.id==='importFile'){
+const file=el.files?.[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+S=Object.assign(defaults(),JSON.parse(reader.result));
+commit('Backup restored');
+}catch(err){
+toast('Invalid backup file');
+}
+};
+reader.readAsText(file);
+}
+});
+
+document.addEventListener('input',e=>{
+const key=e.target.dataset.change;
+if(key==='brain'){
+S.brain=e.target.value;
+save();
+}
+if(key==='zigNotes'){
+S.zigNotes=e.target.value;
+save();
+}
+});
+
+document.addEventListener('keydown',e=>{
+if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;
+const button=e.target.parentElement?.querySelector('[data-act="add"]');
+if(button)button.click();
+});
+
+render();
+</script>
+<script src="../radio-player.js"></script>
+</body>
+</html>
