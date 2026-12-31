@@ -27,6 +27,22 @@
 <section class="page" id="page-review"><div class="card"><h2>Sunday reset</h2><p class="muted">A short review to stop unfinished tasks from becoming permanent furniture.</p><label class="muted">What worked this week?<textarea id="reviewWins"></textarea></label><label class="muted">What needs attention?<textarea id="reviewNeeds"></textarea></label><label class="muted">Top three priorities for next week<textarea id="reviewNext"></textarea></label></div></section>
 <div class="footer">A beautiful life is built in the ordinary days.</div></main></div>
 <script>
+  // SAVE DATA
+  function saveData(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+  }
+
+  // LOAD DATA
+  function loadData(key) {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : null;
+  }
+
+  // DELETE DATA ONLY WHEN REQUESTED
+  function deleteData(key) {
+    localStorage.removeItem(key);
+  }
+
 (()=>{'use strict';const KEY='art-of-living-2027-v1';const $=id=>document.getElementById(id);const today=()=>new Date().toISOString().slice(0,10);const defaults=()=>({name:'',tasks:{},goals:[{text:'Protect family time each week',done:false},{text:'Build consistent income',done:false},{text:'Grow creative and business projects',done:false},{text:'Strengthen savings',done:false}],habits:[{name:'Move my body',days:[false,false,false,false,false,false,false]},{name:'Drink water',days:[false,false,false,false,false,false,false]},{name:'Plan tomorrow',days:[false,false,false,false,false,false,false]}],events:{},incomeTarget:0,savingsGoal:0,savedSoFar:0,budget:[{cat:'Housing',planned:0,actual:0},{cat:'Food',planned:0,actual:0},{cat:'Transportation',planned:0,actual:0},{cat:'Family',planned:0,actual:0}],water:{},waterGoal:8,avatar:0,family:[],familyNotes:'',brainDump:'',movement:[],reviewWins:'',reviewNeeds:'',reviewNext:'',focus:{},notes:{}});let s=defaults();try{const old=JSON.parse(localStorage.getItem(KEY));if(old)s={...s,...old}}catch(e){}const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){alert('Browser storage is full. Export a backup, then remove large photos or old data.')}};const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>'$'+(Number(n)||0).toLocaleString(undefined,{maximumFractionDigits:2});const dateKey=()=>$('taskDate').value||today();
 function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+id));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));$('pageTitle').textContent=({home:'Good things are in motion.',today:'Today, with intention.',calendar:'Make space for what matters.',goals:'Vision needs a plan.',habits:'Small actions, repeated.',money:'Know where your money goes.',family:'People before projects.',wellness:'Take care of the operator.',notes:'Get it out of your head.',review:'Reset. Review. Refocus.'})[id];}document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>page(b.dataset.open));
 function taskArr(){return s.tasks[dateKey()]||(s.tasks[dateKey()]=[{text:'Check in with family',done:false},{text:'Choose the top priority',done:false},{text:'Move one important project forward',done:false}])}function renderTasks(){let a=taskArr();$('taskList').innerHTML=a.map((t,i)=>`<div class="checkrow ${t.done?'done':''}"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><span>${esc(t.text)}</span><button class="btn small" data-del-task="${i}">Remove</button></div>`).join('');$('homeTasks').innerHTML=a.slice(0,4).map(t=>`<div class="checkrow ${t.done?'done':''}"><input type="checkbox" disabled ${t.done?'checked':''}><span>${esc(t.text)}</span></div>`).join('')||'<p class="muted">No priorities yet.</p>';const n=a.filter(t=>t.done).length;$('taskStat').textContent=`${n} / ${a.length}`;$('taskMeter').style.width=(a.length?n/a.length*100:0)+'%';$('taskDate').value=dateKey();$('focus').value=s.focus[dateKey()]||'';$('todayNotes').value=s.notes[dateKey()]||'';document.querySelectorAll('[data-task]').forEach(x=>x.onchange=()=>{a[+x.dataset.task].done=x.checked;save();renderAll()});document.querySelectorAll('[data-del-task]').forEach(x=>x.onclick=()=>{a.splice(+x.dataset.delTask,1);save();renderAll()})}
